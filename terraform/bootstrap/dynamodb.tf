@@ -8,6 +8,15 @@ resource "aws_dynamodb_table" "tfstate_lock" {
     type = "S"
   }
 
+  point_in_time_recovery {
+    enabled = true
+  }
+
+  server_side_encryption {
+    enabled     = true
+    kms_key_arn = null # null = AWS-managed key (SSE-KMS with aws/dynamodb)
+  }
+
   tags = {
     Project   = var.project
     ManagedBy = "terraform"

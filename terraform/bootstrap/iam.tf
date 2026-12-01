@@ -209,6 +209,8 @@ data "aws_iam_policy_document" "remediation_trust" {
 }
 
 data "aws_iam_policy_document" "remediation_inline" {
+  #checkov:skip=CKV_AWS_111:Resource ARNs for EKS/CloudWatch/Bedrock are unknown at bootstrap time; scoped by action not resource
+  #checkov:skip=CKV_AWS_356:Read-only actions on managed services cannot be further restricted by resource ARN at bootstrap time
   statement {
     sid    = "EKSRead"
     effect = "Allow"
@@ -304,6 +306,8 @@ data "aws_iam_policy_document" "cleanup_trust" {
 }
 
 data "aws_iam_policy_document" "cleanup_inline" {
+  #checkov:skip=CKV_AWS_111:Resource ARNs for EKS/EC2 describe actions are unknown at bootstrap time; scoped by action not resource
+  #checkov:skip=CKV_AWS_356:Read-only describe actions cannot be further restricted by resource ARN; cleanup triggers CodeBuild not direct deletes
   statement {
     sid    = "ReadInfra"
     effect = "Allow"
